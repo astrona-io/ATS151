@@ -177,8 +177,9 @@ lab_directory="$(cd "$(dirname "$0")/.." && pwd)"
 source "$lab_directory/bootstrap/helpers.sh"
 workspace=/home/student/logs-151-010-01-01
 student_bash "cd '$workspace' && tail -n 5 flight.log > last-five.txt"
-# Wait until the beacon has written the docking code once (every 60 seconds).
-timeout 120 bash -c "until grep -q 'DOCKING CODE' '$workspace/beacon.log'; do sleep 2; done"
+# Wait until the beacon has written the docking code once (about every 60
+# seconds). The workspace belongs to student, so read it with sudo.
+timeout 100 bash -c "until sudo grep -q 'DOCKING CODE' '$workspace/beacon.log'; do sleep 2; done"
 student_bash "cd '$workspace' && grep -m 1 'DOCKING CODE' beacon.log | sed 's/.*DOCKING CODE: //' > docking-code.txt"
 student_bash "cd '$workspace' && grep -c ERROR flight.log > error-count.txt"
 ASTRONA_LAB_FILE
