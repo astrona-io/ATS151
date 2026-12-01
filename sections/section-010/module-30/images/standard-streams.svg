@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="820" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">The three standard streams of a command</title>
+  <desc id="desc">A command in the middle. On the left, standard input, stream 0, comes from the keyboard, or from a file with the sign less-than. On the right, standard output, stream 1, goes to the screen, or to a file with greater-than to replace it or two greater-than signs to add to it. Below, standard error, stream 2, goes to the screen, or to a file with 2 greater-than, or to the same place as standard output with 2 greater-than ampersand 1.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .no { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .hw { fill: #e8eef8; stroke: #3b5b8c; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .strong { font-weight: 600; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="ask" x="20" y="40" width="220" height="90" rx="8"/>
+  <text class="strong" x="36" y="66">0 standard input</text>
+  <text x="36" y="90">keyboard, or a file:</text>
+  <text class="code" x="36" y="114">wc -l &lt; access.log</text>
+  <rect class="hw" x="310" y="50" width="200" height="70" rx="8"/>
+  <text class="strong" x="350" y="80">The command</text>
+  <text class="code" x="350" y="102">head, sort, wc ...</text>
+  <rect class="ok" x="580" y="30" width="220" height="110" rx="8"/>
+  <text class="strong" x="596" y="56">1 standard output</text>
+  <text x="596" y="80">screen, or a file:</text>
+  <text class="code" x="596" y="104">&gt; file   replace</text>
+  <text class="code" x="596" y="126">&gt;&gt; file  add</text>
+  <rect class="no" x="290" y="170" width="240" height="94" rx="8"/>
+  <text class="strong" x="306" y="196">2 standard error</text>
+  <text x="306" y="220">screen, or a file:</text>
+  <text class="code" x="306" y="244">2&gt; file   2&gt; /dev/null</text>
+  <text class="code" x="560" y="220">&gt; file 2&gt;&amp;1</text>
+  <text x="560" y="244">both streams into one file</text>
+  <path class="arrow" d="M240,85 L308,85"/>
+  <path class="arrow" d="M510,85 L578,85"/>
+  <path class="arrow" d="M410,120 L410,168"/>
+</svg>

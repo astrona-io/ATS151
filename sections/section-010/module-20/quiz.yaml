@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats151-010-02
+course_id: ATS151
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Search Text With grep
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats151-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Ignore case in a grep search.
+  source_readings:
+  - sections/section-010/module-20/course-010-search-files-with-grep.md
+  prompt: Which command prints the lines of `app.log` that contain `timeout`, `Timeout` or `TIMEOUT`?
+  options:
+  - id: a
+    text: '`grep -c timeout app.log`'
+    explanation: '`-c` counts the matches; it does not ignore case.'
+  - id: b
+    text: '`grep -v timeout app.log`'
+    explanation: '`-v` prints the lines that do not match.'
+  - id: c
+    text: '`grep -i timeout app.log`'
+    explanation: Correct. `-i` ignores the difference between capital and small letters.
+  - id: d
+    text: '`grep -n timeout app.log`'
+    explanation: '`-n` numbers the lines; the search stays case-sensitive.'
+  correct_option: c
+  explanation: '`grep` is case-sensitive unless you add `-i`.'
+- id: ats151-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Show the lines that do not match with grep -v.
+  source_readings:
+  - sections/section-010/module-20/course-010-search-files-with-grep.md
+  prompt: You want to see every line of `auth.log` except the lines from `sshd`. Which command does that?
+  options:
+  - id: a
+    text: '`grep -v sshd auth.log`'
+    explanation: Correct. `-v` inverts the match.
+  - id: b
+    text: '`grep -l sshd auth.log`'
+    explanation: '`-l` prints the names of the files that match.'
+  - id: c
+    text: '`grep -w sshd auth.log`'
+    explanation: '`-w` matches whole words; it still prints the matching lines.'
+  - id: d
+    text: '`grep ^sshd auth.log`'
+    explanation: This prints lines that start with `sshd`, and no line does.
+  correct_option: a
+  explanation: '`grep -v` prints the lines that do not contain the pattern.'
+- id: ats151-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Search a folder and list only the matching files.
+  source_readings:
+  - sections/section-010/module-20/course-010-search-files-with-grep.md
+  prompt: Which command prints only the names of the files under `/etc/app`, in any folder depth, that contain `port=8080`?
+  options:
+  - id: a
+    text: '`grep port=8080 /etc/app`'
+    explanation: Without `-r`, `grep` does not search a folder and prints `Is a directory`.
+  - id: b
+    text: '`grep -c port=8080 /etc/app`'
+    explanation: '`-c` counts lines and still needs `-r` for a folder.'
+  - id: c
+    text: '`grep -n -r port=8080 /etc/app`'
+    explanation: This prints the matching lines with their numbers, not only the file names.
+  - id: d
+    text: '`grep -r -l port=8080 /etc/app`'
+    explanation: Correct. `-r` searches the folders and `-l` lists only the file names.
+  correct_option: d
+  explanation: '`-r` searches every file in a folder and the folders inside it; `-l` prints each matching file name once.'
+- id: ats151-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Quote a pattern that has a space.
+  source_readings:
+  - sections/section-010/module-20/course-010-search-files-with-grep.md
+  prompt: 'Why does `grep Failed password auth.log` print `grep: password: No such file or directory`?'
+  options:
+  - id: a
+    text: '`grep` cannot search for capital letters.'
+    explanation: '`grep` searches capital letters fine.'
+  - id: b
+    text: The shell splits the line at the space, so `grep` searches for `Failed` in the files `password` and `auth.log`.
+    explanation: 'Correct. Put the pattern in quotes: `grep "Failed password" auth.log`.'
+  - id: c
+    text: '`auth.log` is empty.'
+    explanation: An empty file gives no output and no error.
+  - id: d
+    text: '`grep` needs `-E` for patterns with two words.'
+    explanation: '`-E` turns on extended regular expressions; it does not join words.'
+  correct_option: b
+  explanation: The first argument after the options is the pattern; every other argument is a file name.
+- id: ats151-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Anchor a pattern to the start of a line.
+  source_readings:
+  - sections/section-010/module-20/course-020-patterns-with-regular-expressions.md
+  prompt: '`app.conf` has the lines `port=80` and `#port=8080`. Which command prints only `port=80`?'
+  options:
+  - id: a
+    text: '`grep port app.conf`'
+    explanation: This matches both lines.
+  - id: b
+    text: '`grep -w port app.conf`'
+    explanation: Both lines contain `port` as a whole word.
+  - id: c
+    text: '`grep "^port" app.conf`'
+    explanation: Correct. `^` matches the start of the line, so the comment is left out.
+  - id: d
+    text: '`grep "port$" app.conf`'
+    explanation: '`$` matches the end of the line; neither line ends with `port`.'
+  correct_option: c
+  explanation: '`^` anchors the pattern to the start of the line.'
+- id: ats151-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove comments and empty lines from a settings file.
+  source_readings:
+  - sections/section-010/module-20/course-020-patterns-with-regular-expressions.md
+  prompt: Which command prints the lines of `app.conf` that are neither comments starting with `#` nor empty?
+  options:
+  - id: a
+    text: '`grep -v -e "^#" -e "^$" app.conf`'
+    explanation: Correct. Each `-e` adds a pattern, and `-v` hides every line that matches one.
+  - id: b
+    text: '`grep -v "^#" app.conf`'
+    explanation: This keeps the empty lines.
+  - id: c
+    text: '`grep -e "^#" -e "^$" app.conf`'
+    explanation: Without `-v`, this prints only the comments and empty lines.
+  - id: d
+    text: '`grep -c -v "#" app.conf`'
+    explanation: '`-c` prints a number, not the lines.'
+  correct_option: a
+  explanation: '`"^$"` matches an empty line, and `-v` inverts the match.'
+- id: ats151-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match one of several words with grep -E.
+  source_readings:
+  - sections/section-010/module-20/course-020-patterns-with-regular-expressions.md
+  prompt: Which command prints every line of `app.log` that contains `WARN` or `ERROR`?
+  options:
+  - id: a
+    text: '`grep "WARN|ERROR" app.log`'
+    explanation: Without `-E`, `|` is an ordinary character, so this searches for the text `WARN|ERROR`.
+  - id: b
+    text: '`grep WARN ERROR app.log`'
+    explanation: This searches for `WARN` in the files `ERROR` and `app.log`.
+  - id: c
+    text: '`grep -w "WARN ERROR" app.log`'
+    explanation: This searches for the two words together, with a space between them.
+  - id: d
+    text: '`grep -E "WARN|ERROR" app.log`'
+    explanation: Correct. With `-E`, `|` means "or".
+  correct_option: d
+  explanation: Extended regular expressions (`-E`) use `|` for "or"; quote the pattern so the shell does not read `|` as a pipe.

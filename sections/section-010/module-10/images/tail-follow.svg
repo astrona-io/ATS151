@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">tail -f follows a growing file</title>
+  <desc id="desc">On the left, a service writes one new line to the end of the file live.log every 5 seconds. In the middle, the file live.log, with its newest line at the bottom. On the right, the terminal running tail -f live.log, which first prints the last lines and then prints each new line as it is added. Ctrl+C stops tail; the service and the file stay as they are.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .hw { fill: #e8eef8; stroke: #3b5b8c; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="ask" x="20" y="90" width="170" height="80" rx="8"/>
+  <text class="strong" x="40" y="120">A service</text>
+  <text x="40" y="145">adds one line</text>
+  <text x="40" y="163">every 5 seconds</text>
+  <rect class="box" x="240" y="40" width="250" height="190" rx="8"/>
+  <text class="strong" x="258" y="66">File</text>
+  <text class="code" x="300" y="66">live.log</text>
+  <text class="code" x="258" y="96">... sample 1</text>
+  <text class="code" x="258" y="118">... sample 2</text>
+  <text class="code" x="258" y="140">... sample 3</text>
+  <text class="code" x="258" y="162">... sample 4</text>
+  <rect class="ok" x="252" y="174" width="226" height="26" rx="4"/>
+  <text class="code" x="258" y="192">... sample 5   (new line)</text>
+  <text class="label" x="258" y="220">new lines go to the end</text>
+  <path class="arrow" d="M190,150 C215,170 225,186 250,188"/>
+  <rect class="hw" x="540" y="40" width="260" height="190" rx="8"/>
+  <text class="strong" x="558" y="66">Terminal</text>
+  <text class="code" x="558" y="92">$ tail -f live.log</text>
+  <text class="code" x="558" y="118">... sample 1</text>
+  <text class="code" x="558" y="140">...</text>
+  <text class="code" x="558" y="162">... sample 4</text>
+  <text class="code" x="558" y="192">... sample 5</text>
+  <text class="label" x="558" y="220">waits for the next line</text>
+  <path class="arrow" d="M478,187 L548,187"/>
+  <text class="strong" x="240" y="275">Ctrl+C stops tail. The service keeps writing, and the file does not change.</text>
+</svg>

@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats151-010-03
+course_id: ATS151
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Pipes And Redirection
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats151-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Add output to the end of a file.
+  source_readings:
+  - sections/section-010/module-30/course-010-redirect-output-and-errors.md
+  prompt: '`notes.txt` already holds three lines. Which command adds the output of `date` to the end of the file and keeps the three lines?'
+  options:
+  - id: a
+    text: '`date > notes.txt`'
+    explanation: '`>` empties the file first, so only the date is left.'
+  - id: b
+    text: '`date >> notes.txt`'
+    explanation: Correct. `>>` adds to the end of the file.
+  - id: c
+    text: '`date < notes.txt`'
+    explanation: '`<` feeds the file to the standard input of `date`; nothing is written.'
+  - id: d
+    text: '`date 2> notes.txt`'
+    explanation: '`2>` sends only error messages, and it also empties the file.'
+  correct_option: b
+  explanation: '`>` replaces the file; `>>` appends to it.'
+- id: ats151-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the three standard streams.
+  source_readings:
+  - sections/section-010/module-30/course-010-redirect-output-and-errors.md
+  prompt: Which stream number does a command use for its error messages?
+  options:
+  - id: a
+    text: '0'
+    explanation: Stream 0 is standard input.
+  - id: b
+    text: '1'
+    explanation: Stream 1 is standard output.
+  - id: c
+    text: '2'
+    explanation: Correct. Stream 2 is standard error.
+  - id: d
+    text: '3'
+    explanation: A command starts with three standard streams, numbered 0, 1 and 2.
+  correct_option: c
+  explanation: Standard input is 0, standard output is 1 and standard error is 2.
+- id: ats151-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Send output and errors to one file.
+  source_readings:
+  - sections/section-010/module-30/course-010-redirect-output-and-errors.md
+  prompt: Which command writes both the output and the error messages of `./backup.sh` into `backup.log`?
+  options:
+  - id: a
+    text: '`./backup.sh 2>&1 > backup.log`'
+    explanation: Here `2>&1` runs first and copies the screen, so the errors still go to the screen.
+  - id: b
+    text: '`./backup.sh 2> backup.log`'
+    explanation: This saves only the errors.
+  - id: c
+    text: '`./backup.sh | backup.log`'
+    explanation: A pipe connects to a command, not to a file.
+  - id: d
+    text: '`./backup.sh > backup.log 2>&1`'
+    explanation: Correct. First `>` points stream 1 at the file, then `2>&1` points stream 2 at the same place.
+  correct_option: d
+  explanation: 'The order matters: `> file` first, then `2>&1`.'
+- id: ats151-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Throw away unwanted output with /dev/null.
+  source_readings:
+  - sections/section-010/module-30/course-010-redirect-output-and-errors.md
+  prompt: You want to see the output of `find / -name app.conf` but not its `Permission denied` messages. Which command does that?
+  options:
+  - id: a
+    text: '`find / -name app.conf 2> /dev/null`'
+    explanation: Correct. The error messages go to `/dev/null`, which throws them away.
+  - id: b
+    text: '`find / -name app.conf > /dev/null`'
+    explanation: This throws away the results and keeps the errors.
+  - id: c
+    text: '`find / -name app.conf < /dev/null`'
+    explanation: This changes standard input, not the error messages.
+  - id: d
+    text: '`find / -name app.conf | /dev/null`'
+    explanation: A pipe needs a command after it.
+  correct_option: a
+  explanation: '`2> /dev/null` discards standard error.'
+- id: ats151-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count repeated lines with sort and uniq -c.
+  source_readings:
+  - sections/section-010/module-30/course-020-build-pipelines.md
+  prompt: Why does `cut -d " " -f 1 access.log | uniq -c` list the same address several times?
+  options:
+  - id: a
+    text: '`cut` keeps the wrong field.'
+    explanation: The first field is the address, so `cut` is right.
+  - id: b
+    text: '`uniq -c` needs `-n` to count.'
+    explanation: '`uniq` has no `-n` option for counting; `-c` counts.'
+  - id: c
+    text: '`uniq` counts only equal lines that come right after each other, so the addresses must be sorted first.'
+    explanation: Correct. Put `sort` before `uniq -c`.
+  - id: d
+    text: The pipe loses lines between `cut` and `uniq`.
+    explanation: A pipe passes every line of standard output.
+  correct_option: c
+  explanation: '`sort | uniq -c` groups equal lines and counts each group.'
+- id: ats151-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Rank counted lines with sort -n -r and head.
+  source_readings:
+  - sections/section-010/module-30/course-020-build-pipelines.md
+  prompt: The output of `... | sort | uniq -c` is a count in front of each address. Which commands, added to the end of the pipeline, keep the three addresses with the largest counts?
+  options:
+  - id: a
+    text: '`| uniq | head -n 3`'
+    explanation: The lines are already different, so `uniq` changes nothing, and nothing ranks the counts.
+  - id: b
+    text: '`| sort -n -r | head -n 3`'
+    explanation: Correct. `-n` sorts by number and `-r` puts the largest first.
+  - id: c
+    text: '`| sort -n | head -n 3`'
+    explanation: This keeps the three smallest counts.
+  - id: d
+    text: '`| head -n 3 | sort -n -r`'
+    explanation: This keeps the first three addresses, not the largest counts.
+  correct_option: b
+  explanation: '`sort -n -r | head -n 3` keeps the top three numbers.'
+- id: ats151-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Count unique values with sort -u and wc -l.
+  source_readings:
+  - sections/section-010/module-30/course-020-build-pipelines.md
+  prompt: Which pipeline prints how many different addresses are in the first field of `access.log`?
+  options:
+  - id: a
+    text: '`wc -l access.log`'
+    explanation: This counts every line, including repeated addresses.
+  - id: b
+    text: '`cut -d " " -f 1 access.log | wc -l`'
+    explanation: This counts every address, including repeats.
+  - id: c
+    text: '`cut -d " " -f 1 access.log | uniq -c`'
+    explanation: This prints counts per group, not one number.
+  - id: d
+    text: '`cut -d " " -f 1 access.log | sort -u | wc -l`'
+    explanation: Correct. `sort -u` keeps one copy of each address, and `wc -l` counts them.
+  correct_option: d
+  explanation: '`sort -u` removes repeated lines, and `wc -l` counts what is left.'

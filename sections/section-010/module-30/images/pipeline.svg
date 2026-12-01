@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 550" width="820" height="550" role="img" aria-labelledby="title desc">
+  <title id="title">A pipeline that ranks the addresses of an access log</title>
+  <desc id="desc">Six steps from top to bottom, joined by pipes. The access log lines go into cut, which keeps only the address. sort puts equal addresses next to each other. uniq -c counts each group, for example 6 192.0.2.10. sort -n -r ranks the counts from largest to smallest. head -n 3 keeps 6 192.0.2.10, 4 198.51.100.20, 3 203.0.113.30.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .hw { fill: #e8eef8; stroke: #3b5b8c; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <text class="label" x="20" y="36">Command</text>
+  <text class="label" x="300" y="36">What comes out</text>
+  <rect class="box" x="20" y="50" width="240" height="56" rx="8"/>
+  <text class="code" x="36" y="83">access.log</text>
+  <rect class="box" x="290" y="50" width="510" height="56" rx="8"/>
+  <text class="code" x="306" y="74">192.0.2.10 - - [...] "GET ..."</text>
+  <text class="code" x="306" y="94">192.0.2.40 - - [...] "GET ..." ...</text>
+  <path class="arrow" d="M140,106 L140,128"/>
+  <rect class="hw" x="20" y="130" width="240" height="56" rx="8"/>
+  <text class="code" x="36" y="163">| cut -d " " -f 1</text>
+  <rect class="box" x="290" y="130" width="510" height="56" rx="8"/>
+  <text class="code" x="306" y="163">192.0.2.10, 192.0.2.40, 198.51.100.20 ...</text>
+  <path class="arrow" d="M140,186 L140,208"/>
+  <rect class="hw" x="20" y="210" width="240" height="56" rx="8"/>
+  <text class="code" x="36" y="243">| sort</text>
+  <rect class="box" x="290" y="210" width="510" height="56" rx="8"/>
+  <text class="code" x="306" y="243">192.0.2.10, 192.0.2.10, ... 192.0.2.40 ...</text>
+  <path class="arrow" d="M140,266 L140,288"/>
+  <rect class="hw" x="20" y="290" width="240" height="56" rx="8"/>
+  <text class="code" x="36" y="323">| uniq -c</text>
+  <rect class="box" x="290" y="290" width="510" height="56" rx="8"/>
+  <text class="code" x="306" y="323">6 192.0.2.10, 2 192.0.2.40, 4 198.51.100.20 ...</text>
+  <path class="arrow" d="M140,346 L140,368"/>
+  <rect class="hw" x="20" y="370" width="240" height="56" rx="8"/>
+  <text class="code" x="36" y="403">| sort -n -r</text>
+  <rect class="box" x="290" y="370" width="510" height="56" rx="8"/>
+  <text class="code" x="306" y="403">6 192.0.2.10, 4 198.51.100.20, 3 203.0.113.30 ...</text>
+  <path class="arrow" d="M140,426 L140,448"/>
+  <rect class="ok" x="20" y="450" width="240" height="56" rx="8"/>
+  <text class="code" x="36" y="483">| head -n 3</text>
+  <rect class="box" x="290" y="450" width="510" height="56" rx="8"/>
+  <text class="code" x="306" y="483">6 192.0.2.10, 4 198.51.100.20, 3 203.0.113.30</text>
+</svg>

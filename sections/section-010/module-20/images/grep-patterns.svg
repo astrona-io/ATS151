@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Regular expression signs in grep</title>
+  <desc id="desc">Four patterns, what their special sign means, a line each one matches and a line it does not match. "^log_level" matches log_level=info but not #log_level=debug. "=6$" matches max_crew=6 but not max_crew=60. "port 5041[0-9]" matches port 50410 but not port 50433. -E "Accepted|Failed" matches a Failed password line but not a session opened line.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .no { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .hw { fill: #e8eef8; stroke: #3b5b8c; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <text class="label" x="30" y="40">Pattern</text>
+  <text class="label" x="240" y="40">Special sign</text>
+  <text class="label" x="430" y="40">Matches</text>
+  <text class="label" x="630" y="40">Does not match</text>
+  <rect class="hw" x="20" y="60" width="200" height="44" rx="6"/>
+  <text class="code" x="32" y="87">"^log_level"</text>
+  <rect class="box" x="230" y="60" width="180" height="44" rx="6"/>
+  <text x="242" y="87">^ = start of the line</text>
+  <rect class="ok" x="420" y="60" width="190" height="44" rx="6"/>
+  <text class="code" x="432" y="87">log_level=info</text>
+  <rect class="no" x="620" y="60" width="180" height="44" rx="6"/>
+  <text class="code" x="632" y="87">#log_level=debug</text>
+  <rect class="hw" x="20" y="120" width="200" height="44" rx="6"/>
+  <text class="code" x="32" y="147">"=6$"</text>
+  <rect class="box" x="230" y="120" width="180" height="44" rx="6"/>
+  <text x="242" y="147">$ = end of the line</text>
+  <rect class="ok" x="420" y="120" width="190" height="44" rx="6"/>
+  <text class="code" x="432" y="147">max_crew=6</text>
+  <rect class="no" x="620" y="120" width="180" height="44" rx="6"/>
+  <text class="code" x="632" y="147">max_crew=60</text>
+  <rect class="hw" x="20" y="180" width="200" height="44" rx="6"/>
+  <text class="code" x="32" y="207">"port 5041[0-9]"</text>
+  <rect class="box" x="230" y="180" width="180" height="44" rx="6"/>
+  <text x="242" y="207">[0-9] = one digit</text>
+  <rect class="ok" x="420" y="180" width="190" height="44" rx="6"/>
+  <text class="code" x="432" y="207">port 50410</text>
+  <rect class="no" x="620" y="180" width="180" height="44" rx="6"/>
+  <text class="code" x="632" y="207">port 50433</text>
+  <rect class="hw" x="20" y="240" width="200" height="44" rx="6"/>
+  <text class="code" x="32" y="267">-E "Accepted|Failed"</text>
+  <rect class="box" x="230" y="240" width="180" height="44" rx="6"/>
+  <text x="242" y="267">| = or (needs -E)</text>
+  <rect class="ok" x="420" y="240" width="190" height="44" rx="6"/>
+  <text class="code" x="432" y="267">Failed password ...</text>
+  <rect class="no" x="620" y="240" width="180" height="44" rx="6"/>
+  <text class="code" x="632" y="267">session opened ...</text>
+</svg>
