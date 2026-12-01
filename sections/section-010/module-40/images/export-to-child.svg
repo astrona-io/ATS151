@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Which variables a child process gets</title>
+  <desc id="desc">On the left, the parent shell holds two variables: CREW equals 6, marked with export, and NOTE equals draft, a shell variable without export. When the shell starts a child process, such as bash -c or a script, the child gets a copy of CREW only. NOTE stays in the parent. A change the child makes to its copy does not reach the parent.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .no { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .hw { fill: #e8eef8; stroke: #3b5b8c; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .strong { font-weight: 600; }
+    .arrow { stroke: #5b6472; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="hw" x="20" y="30" width="330" height="240" rx="10"/>
+  <text class="strong" x="40" y="58">Parent shell</text>
+  <rect class="ok" x="40" y="80" width="290" height="70" rx="8"/>
+  <text class="code" x="56" y="108">export CREW=6</text>
+  <text x="56" y="132">environment variable</text>
+  <rect class="no" x="40" y="170" width="290" height="80" rx="8"/>
+  <text class="code" x="56" y="198">NOTE=draft</text>
+  <text x="56" y="222">shell variable:</text>
+  <text x="56" y="242">stays in this shell</text>
+  <rect class="hw" x="470" y="30" width="330" height="240" rx="10"/>
+  <text class="strong" x="490" y="58">Child process</text>
+  <text class="code" x="490" y="80">bash -c '...', a script</text>
+  <rect class="ok" x="490" y="100" width="290" height="70" rx="8"/>
+  <text class="code" x="506" y="128">CREW=6</text>
+  <text x="506" y="152">a copy</text>
+  <text x="490" y="210">NOTE is not here.</text>
+  <text x="490" y="234">Changes to the copy do not</text>
+  <text x="490" y="254">reach the parent.</text>
+  <path class="arrow" d="M330,115 L488,135"/>
+  <text x="372" y="112">copied</text>
+</svg>

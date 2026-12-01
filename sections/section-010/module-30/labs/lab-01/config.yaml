@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-151-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: top-ips
+    description: "top-ips.txt holds the five addresses with the most requests in access.log, each with its count, largest first"
+    type: file
+    source: vm/validate-top-ips.sh
+    points: 1
+  - name: ip-count
+    description: "ip-count.txt holds the number of different addresses in access.log"
+    type: file
+    source: vm/validate-ip-count.sh
+    points: 1
+  - name: warnings
+    description: "warnings.txt holds the error output of check-cargo.sh, and nothing else"
+    type: file
+    source: vm/validate-warnings.sh
+    points: 1

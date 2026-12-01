@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-151-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: failed-logins
+    description: "failed-logins.txt holds every line of auth.log with \"Failed password\", and no other line"
+    type: file
+    source: vm/validate-failed-logins.sh
+    points: 1
+  - name: config-files
+    description: "config-files.txt lists the files under configs that contain debug=true"
+    type: file
+    source: vm/validate-config-files.sh
+    points: 1
+  - name: active-settings
+    description: "active-settings.txt holds the lines of station.conf that are not comments or empty"
+    type: file
+    source: vm/validate-active-settings.sh
+    points: 1

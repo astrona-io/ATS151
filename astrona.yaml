@@ -1,0 +1,221 @@
+# Course manifest for ATS151 - Linux Fundamentals: Text, Pipes And The Environment (ATP028).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the Ubuntu manual pages.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS151
+  title: 'Linux Fundamentals: Text, Pipes And The Environment'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Text, Pipes And The Environment,
+    the fourth domain of Linux Fundamentals: reading and following text files, searching them with
+    grep, combining commands with pipes and redirection, and setting environment variables and PATH.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Text, Pipes And The Environment
+  description: 'Beginner reading, labs and knowledge checks for Text, Pipes And The Environment,
+    the fourth domain of Linux Fundamentals: reading and following text files, searching them with
+    grep, combining commands with pipes and redirection, and setting environment variables and PATH.'
+  status: alpha
+  content:
+  - type: reading
+    title: Text, Pipes And The Environment
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: View And Follow Text Files
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Read Text Files
+    path: sections/section-010/module-10/course-010-read-text-files.md
+  - type: reading
+    title: Follow A Growing Log File
+    path: sections/section-010/module-10/course-020-follow-a-growing-log-file.md
+  - type: reading
+    title: Read And Follow A Flight Log — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Read And Follow A Flight Log
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: log-files
+    task_kind: build
+    learning_goals:
+    - Save the end of a log file, catch a code from a growing log with tail -f, and count the error
+      lines.
+    tags:
+    - linux
+    - tail
+    - log-files
+    - grep
+    resources:
+    - name: tail
+      url: https://manpages.ubuntu.com/manpages/noble/man1/tail.1.html
+    - name: wc
+      url: https://manpages.ubuntu.com/manpages/noble/man1/wc.1.html
+  - type: reading
+    title: Read And Follow A Flight Log — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: View And Follow Text Files'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 6
+    pass_score: 70
+  - type: reading
+    title: Search Text With grep
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Search Files With grep
+    path: sections/section-010/module-20/course-010-search-files-with-grep.md
+  - type: reading
+    title: Patterns With Regular Expressions
+    path: sections/section-010/module-20/course-020-patterns-with-regular-expressions.md
+  - type: reading
+    title: Find Failed Logins And Active Settings With grep — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Find Failed Logins And Active Settings With grep
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: grep
+    task_kind: build
+    learning_goals:
+    - Find the failed logins in a log, the settings files that turn on debugging, and the settings
+      in use.
+    tags:
+    - linux
+    - grep
+    - regular-expressions
+    resources:
+    - name: grep
+      url: https://manpages.ubuntu.com/manpages/noble/man1/grep.1.html
+  - type: reading
+    title: Find Failed Logins And Active Settings With grep — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Search Text With grep'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Pipes And Redirection
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Redirect Output And Errors
+    path: sections/section-010/module-30/course-010-redirect-output-and-errors.md
+  - type: reading
+    title: Build Pipelines
+    path: sections/section-010/module-30/course-020-build-pipelines.md
+  - type: reading
+    title: Rank Web Requests And Split Error Output — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Rank Web Requests And Split Error Output
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: pipes
+    task_kind: build
+    learning_goals:
+    - Rank the busiest addresses of a web server log with a pipeline and keep the error output of
+      a script apart.
+    tags:
+    - linux
+    - pipes
+    - redirection
+    - sort
+    - uniq
+    resources:
+    - name: cut
+      url: https://manpages.ubuntu.com/manpages/noble/man1/cut.1.html
+    - name: sort
+      url: https://manpages.ubuntu.com/manpages/noble/man1/sort.1.html
+    - name: uniq
+      url: https://manpages.ubuntu.com/manpages/noble/man1/uniq.1.html
+  - type: reading
+    title: Rank Web Requests And Split Error Output — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Pipes And Redirection'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Environment Variables And PATH
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Shell And Environment Variables
+    path: sections/section-010/module-40/course-010-shell-and-environment-variables.md
+  - type: reading
+    title: PATH And ~/.bashrc
+    path: sections/section-010/module-40/course-020-path-and-bashrc.md
+  - type: reading
+    title: Set Up The Shell For A Station Tool — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Set Up The Shell For A Station Tool
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: environment-variables
+    task_kind: build
+    learning_goals:
+    - Set an environment variable and add a folder to PATH for every new shell, then run a tool by
+      its name.
+    tags:
+    - linux
+    - bash
+    - environment-variables
+    - path
+    resources:
+    - name: bash
+      url: https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html
+  - type: reading
+    title: Set Up The Shell For A Station Tool — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Environment Variables And PATH'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 12
+    pass_score: 70

@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats151-010-04
+course_id: ATS151
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Environment Variables And PATH
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats151-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set a shell variable.
+  source_readings:
+  - sections/section-010/module-40/course-010-shell-and-environment-variables.md
+  prompt: Which line sets the shell variable `MODE` to `test`?
+  options:
+  - id: a
+    text: '`MODE = test`'
+    explanation: With spaces, the shell runs a command named `MODE`.
+  - id: b
+    text: '`$MODE=test`'
+    explanation: The `$` reads a variable; it is not used to set one.
+  - id: c
+    text: '`MODE=test`'
+    explanation: Correct. Name, `=` and value, with no spaces.
+  - id: d
+    text: '`set MODE test`'
+    explanation: '`set` with these arguments changes the positional parameters, not `MODE`.'
+  correct_option: c
+  explanation: A variable is set with `NAME=value` and read with `$NAME`.
+- id: ats151-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pass a variable to a child process with export.
+  source_readings:
+  - sections/section-010/module-40/course-010-shell-and-environment-variables.md
+  prompt: You run `MODE=test` and then `./run.sh`. The script prints `$MODE` but shows nothing. Why?
+  options:
+  - id: a
+    text: '`MODE` is a shell variable, and a child process gets only exported variables.'
+    explanation: Correct. Run `export MODE` first.
+  - id: b
+    text: Scripts cannot read variables.
+    explanation: Scripts read every environment variable they get.
+  - id: c
+    text: '`MODE` must be written in small letters.'
+    explanation: The case of the name does not matter to the shell.
+  - id: d
+    text: '`./run.sh` resets every variable.'
+    explanation: The script gets a copy of the environment of the shell.
+  correct_option: a
+  explanation: '`export` puts a variable into the environment that child processes copy.'
+- id: ats151-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove a variable with unset.
+  source_readings:
+  - sections/section-010/module-40/course-010-shell-and-environment-variables.md
+  prompt: Which command removes the variable `MODE` from the current shell?
+  options:
+  - id: a
+    text: '`MODE=`'
+    explanation: This sets `MODE` to an empty value; the variable still exists.
+  - id: b
+    text: '`export -n MODE`'
+    explanation: This removes the export mark, but the shell variable stays.
+  - id: c
+    text: '`printenv -d MODE`'
+    explanation: '`printenv` only prints variables.'
+  - id: d
+    text: '`unset MODE`'
+    explanation: Correct. `unset` removes the variable.
+  correct_option: d
+  explanation: '`unset NAME` removes a variable from the shell and the environment.'
+- id: ats151-010-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read PATH.
+  source_readings:
+  - sections/section-010/module-40/course-020-path-and-bashrc.md
+  prompt: What does the variable `PATH` hold?
+  options:
+  - id: a
+    text: The folder the shell is in.
+    explanation: That is the working folder, which `pwd` prints.
+  - id: b
+    text: A list of folders, separated by `:`, that the shell searches for commands.
+    explanation: Correct. The shell searches them from left to right.
+  - id: c
+    text: The full path of the login shell.
+    explanation: That is `SHELL`.
+  - id: d
+    text: The home folder of the user.
+    explanation: That is `HOME`.
+  correct_option: b
+  explanation: '`PATH` lists the folders the shell searches for a command name without a `/`.'
+- id: ats151-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a folder to PATH without losing the others.
+  source_readings:
+  - sections/section-010/module-40/course-020-path-and-bashrc.md
+  prompt: Which line adds `/opt/tools/bin` to `PATH` and keeps the folders already in it?
+  options:
+  - id: a
+    text: '`PATH=/opt/tools/bin`'
+    explanation: This replaces the whole list, so commands such as `ls` are no longer found.
+  - id: b
+    text: '`PATH="$PATH:/opt/tools/bin"`'
+    explanation: Correct. The old value, a `:` and the new folder.
+  - id: c
+    text: '`PATH="PATH:/opt/tools/bin"`'
+    explanation: Without `$`, the word `PATH` itself becomes a folder name in the list.
+  - id: d
+    text: '`PATH+/opt/tools/bin`'
+    explanation: This is not valid shell syntax.
+  correct_option: b
+  explanation: Keep `$PATH` in the new value so the standard folders stay.
+- id: ats151-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Load a changed ~/.bashrc with source.
+  source_readings:
+  - sections/section-010/module-40/course-020-path-and-bashrc.md
+  prompt: You added `export STATION_REGION=north-ring` to `~/.bashrc`, but `printenv STATION_REGION` in the same shell prints nothing. What do you run?
+  options:
+  - id: a
+    text: '`bash ~/.bashrc`'
+    explanation: This runs the file in a child process, and its variables are gone when it ends.
+  - id: b
+    text: '`export ~/.bashrc`'
+    explanation: '`export` takes variable names, not a file.'
+  - id: c
+    text: '`source ~/.bashrc`'
+    explanation: Correct. `source` runs the file in the current shell.
+  - id: d
+    text: '`chmod +x ~/.bashrc`'
+    explanation: '`~/.bashrc` is read by `bash`; it does not need to be executable.'
+  correct_option: c
+  explanation: The running shell read `~/.bashrc` when it started; `source` reads it again in that shell.
+- id: ats151-010-04-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find what the shell runs for a name.
+  source_readings:
+  - sections/section-010/module-40/course-020-path-and-bashrc.md
+  prompt: Which command shows that `ls` is an alias for `ls --color=auto`?
+  options:
+  - id: a
+    text: '`type ls`'
+    explanation: Correct. `type` shows aliases, built-in commands and files.
+  - id: b
+    text: '`which ls`'
+    explanation: '`which` prints only the file it finds in `PATH`, here `/usr/bin/ls`.'
+  - id: c
+    text: '`printenv ls`'
+    explanation: '`ls` is not an environment variable.'
+  - id: d
+    text: '`echo $ls`'
+    explanation: There is no variable named `ls`.
+  correct_option: a
+  explanation: '`type` tells you what the shell will really run for a name.'

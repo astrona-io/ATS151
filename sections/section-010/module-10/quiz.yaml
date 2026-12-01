@@ -1,0 +1,148 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats151-010-01
+course_id: ATS151
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: View And Follow Text Files
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats151-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Show the last lines of a file with tail.
+  source_readings:
+  - sections/section-010/module-10/course-010-read-text-files.md
+  prompt: You want to see the 5 newest events at the end of `app.log`. Which command prints them?
+  options:
+  - id: a
+    text: '`head -n 5 app.log`'
+    explanation: '`head` prints the first lines, which are the oldest events.'
+  - id: b
+    text: '`tail -n 5 app.log`'
+    explanation: Correct. `tail` prints the last lines, and `-n 5` sets how many.
+  - id: c
+    text: '`cat -n 5 app.log`'
+    explanation: '`cat -n` numbers all lines; it does not pick the last ones.'
+  - id: d
+    text: '`wc -l app.log`'
+    explanation: '`wc -l` counts the lines; it does not print them.'
+  correct_option: b
+  explanation: A program adds new lines at the end of its log, so `tail` shows the newest events.
+- id: ats151-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Count the lines of a file with wc.
+  source_readings:
+  - sections/section-010/module-10/course-010-read-text-files.md
+  prompt: Which command prints only the number of lines in `app.log`?
+  options:
+  - id: a
+    text: '`wc -l app.log`'
+    explanation: Correct. `-l` makes `wc` count only the lines.
+  - id: b
+    text: '`head -l app.log`'
+    explanation: '`head` has no option to count lines.'
+  - id: c
+    text: '`less -l app.log`'
+    explanation: '`less` pages through the file; it does not count it.'
+  - id: d
+    text: '`cat -l app.log`'
+    explanation: '`cat` has no `-l` option.'
+  correct_option: a
+  explanation: '`wc` counts lines, words and bytes; `wc -l` counts only the lines.'
+- id: ats151-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Page through a long file with less.
+  source_readings:
+  - sections/section-010/module-10/course-010-read-text-files.md
+  prompt: You opened a long log with `less`. Which key jumps to the end of the file?
+  options:
+  - id: a
+    text: '`q`'
+    explanation: '`q` quits `less`.'
+  - id: b
+    text: '`/`'
+    explanation: '`/` starts a search.'
+  - id: c
+    text: '`G`'
+    explanation: Correct. `G` goes to the end of the file, and `g` back to the start.
+  - id: d
+    text: Ctrl+C
+    explanation: Ctrl+C does not move in `less` and does not close it.
+  correct_option: c
+  explanation: In `less`, `G` jumps to the end, `g` to the start and `q` quits.
+- id: ats151-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know how many lines head and tail print by default.
+  source_readings:
+  - sections/section-010/module-10/course-010-read-text-files.md
+  prompt: How many lines does `tail app.log` print when you give no `-n` option?
+  options:
+  - id: a
+    text: '1'
+    explanation: One line needs `-n 1`.
+  - id: b
+    text: '5'
+    explanation: Five lines need `-n 5`.
+  - id: c
+    text: All lines
+    explanation: '`cat` prints all lines; `tail` prints only the end.'
+  - id: d
+    text: '10'
+    explanation: Correct. Without `-n`, `head` and `tail` print 10 lines.
+  correct_option: d
+  explanation: '`head` and `tail` print 10 lines unless `-n` sets another number.'
+- id: ats151-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Follow a growing log file with tail -f and stop it.
+  source_readings:
+  - sections/section-010/module-10/course-020-follow-a-growing-log-file.md
+  prompt: You ran `tail -f app.log` and the prompt does not come back. What is happening, and how do you get the prompt back?
+  options:
+  - id: a
+    text: '`tail` crashed; close the terminal.'
+    explanation: '`tail` did not crash. It waits for new lines on purpose.'
+  - id: b
+    text: '`tail` is waiting for new lines; press Ctrl+C.'
+    explanation: Correct. `-f` follows the file until Ctrl+C stops it.
+  - id: c
+    text: '`tail` is waiting for new lines; press `q`.'
+    explanation: '`q` quits `less`, not `tail`.'
+  - id: d
+    text: The file is empty; run `tail -n 10 app.log` instead.
+    explanation: '`tail -f` also waits on a file that has lines; it never ends on its own.'
+  correct_option: b
+  explanation: '`tail -f` keeps the file open and prints new lines until Ctrl+C stops it.'
+- id: ats151-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count lines that contain a word with grep -c, matching case.
+  source_readings:
+  - sections/section-010/module-10/course-020-follow-a-growing-log-file.md
+  prompt: A log writes its levels in capital letters, such as `ERROR`. Why does `grep -c error app.log` print `0`?
+  options:
+  - id: a
+    text: '`-c` only works on files with fewer than 10 lines.'
+    explanation: '`-c` works on files of any size.'
+  - id: b
+    text: '`grep` needs the option `-n` to count.'
+    explanation: '`-n` numbers lines; `-c` is the count option.'
+  - id: c
+    text: '`grep` is case-sensitive, so `error` does not match `ERROR`.'
+    explanation: Correct. Search for `ERROR` as the log writes it.
+  - id: d
+    text: '`grep -c` counts words, and the word appears inside other words.'
+    explanation: '`grep -c` counts matching lines, not words.'
+  correct_option: c
+  explanation: '`grep` treats capital and small letters as different unless you ask it to ignore case.'
