@@ -64,7 +64,7 @@ Log levels are usually written in capital letters, so search for them exactly as
 Nothing on this page changed a file, so there is nothing to undo.
 
 > [!TIP]
-> **Why this matters for cloud native:** `kubectl logs -f <pod>` follows the log of a container the same way `tail -f` follows a file, `docker logs -f` does it for a container on one machine, and `journalctl -f` does it for the systemd journal. Ctrl+C stops all of them.
+> **Why this matters for Cloud Native:** `kubectl logs -f <pod>` follows the log of a container the same way `tail -f` follows a file, `docker logs -f` does it for a container on one machine, and `journalctl -f` does it for the systemd journal. Ctrl+C stops all of them.
 
 You can now follow a log file as it grows with `tail -f`, stop it with Ctrl+C, and count the lines that contain a word with `grep -c`.
 

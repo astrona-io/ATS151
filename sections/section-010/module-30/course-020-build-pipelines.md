@@ -93,7 +93,7 @@ Five different addresses sent requests. Pipelines also work with `grep`: `grep "
 A pipeline only reads its input and prints to the screen, so nothing changes and there is nothing to undo. To keep a result, end the pipeline with `>` and a file name, and remove the file with `rm` when you no longer need it.
 
 > [!TIP]
-> **Why this matters for cloud native:** pipelines work on any command output. `kubectl get pods -A --no-headers | cut -d " " -f 1 | sort | uniq -c` counts the Pods in each namespace, and `kubectl logs <pod> | grep " 500 " | wc -l` counts failed requests of one container.
+> **Why this matters for Cloud Native:** pipelines work on any command output. `kubectl get pods -A --no-headers | cut -d " " -f 1 | sort | uniq -c` counts the Pods in each namespace, and `kubectl logs <pod> | grep " 500 " | wc -l` counts failed requests of one container.
 
 You can now connect commands with `|`, cut out a field with `cut`, count repeated lines with `sort | uniq -c`, rank them with `sort -n -r | head`, and count unique values with `sort -u | wc -l`.
 

@@ -124,7 +124,7 @@ The drawing sums up the special signs of this page and an example match for each
 Every command on this page only reads files, so there is nothing to undo.
 
 > [!TIP]
-> **Why this matters for cloud native:** you search container output the same way. `kubectl logs <pod> | grep -i error` keeps only the error lines of a Pod, and `kubectl get pods -A | grep -v Running` shows only the Pods that are not running.
+> **Why this matters for Cloud Native:** you search container output the same way. `kubectl logs <pod> | grep -i error` keeps only the error lines of a Pod, and `kubectl get pods -A | grep -v Running` shows only the Pods that are not running.
 
 You can now anchor a pattern with `^` and `$`, match any character with `.` and a set with `[0-9]`, give several patterns with `-e` or `-E`, and match whole words with `-w`.
 

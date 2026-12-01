@@ -175,7 +175,7 @@ rm ~/.bashrc.bak
 > On Fedora and RHEL, `~/.bashrc` works the same way. A login shell, such as an SSH login, reads `~/.bash_profile` first; on these systems, and on Ubuntu with `~/.profile`, that file reads `~/.bashrc` in turn.
 
 > [!TIP]
-> **Why this matters for cloud native:** tools such as `kubectl` and `helm` are often installed into a folder of your own, such as `~/.local/bin`, that must be in `PATH`. They also read environment variables, such as `KUBECONFIG`, which names the file that holds cluster access; an `export KUBECONFIG=...` line in `~/.bashrc` sets it for every new shell. Container images and Pods set environment variables the same way for the programs inside them.
+> **Why this matters for Cloud Native:** tools such as `kubectl` and `helm` are often installed into a folder of your own, such as `~/.local/bin`, that must be in `PATH`. They also read environment variables, such as `KUBECONFIG`, which names the file that holds cluster access; an `export KUBECONFIG=...` line in `~/.bashrc` sets it for every new shell. Container images and Pods set environment variables the same way for the programs inside them.
 
 You can now read `PATH`, find a command with `type`, `which` and `command -v`, add a folder to `PATH`, keep settings in `~/.bashrc`, load them with `source`, and undo the change from a backup.
 
