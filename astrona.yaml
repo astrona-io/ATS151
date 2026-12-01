@@ -62,7 +62,7 @@ modules:
     difficulty: beginner
     estimated_duration: 15m
     topic: log-files
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Save the end of a log file, catch a code from a growing log with tail -f, and count the error
       lines.
@@ -105,7 +105,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: grep
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find the failed logins in a log, the settings files that turn on debugging, and the settings
       in use.
@@ -145,7 +145,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 10m
     topic: pipes
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Rank the busiest addresses of a web server log with a pipeline and keep the error output of
       a script apart.
